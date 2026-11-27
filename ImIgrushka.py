@@ -10,9 +10,14 @@ from telethon.sessions import StringSession
 # --- НАСТРОЙКИ ---
 API_ID = 39044379
 API_HASH = 'ff8453357f3c85038372fa4587366026'
-SESSION_STRING = os.environ.get('SESSION_STRING', 'ВСТАВЬ_СЮДА_СТРОКУ_СЕССИИ')
 TARGET_USER = 'IIuoneR'
 STATE_FILE = 'pioner_state.json'
+
+# Берем строку сессии из настроек Render (Environment -> SESSION_STRING)
+SESSION_STRING = os.environ.get('SESSION_STRING', '').strip()
+
+if not SESSION_STRING:
+    raise RuntimeError("ОШИБКА: Переменная SESSION_STRING не задана в настройках Environment на Render!")
 
 # Часовой пояс Минск / Москва (UTC+3)
 TZ_MSK = timezone(timedelta(hours=3))
@@ -56,7 +61,6 @@ async def handler(event):
         await client.disconnect()
 
 
-# Веб-заглушка для Render (чтобы сервис не падал по таймауту порта)
 async def start_dummy_server():
     app = web.Application()
     app.router.add_get('/', lambda request: web.Response(text="Bot is running!"))
