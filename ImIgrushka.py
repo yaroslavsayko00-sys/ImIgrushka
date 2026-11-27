@@ -6,8 +6,8 @@ from datetime import datetime, timedelta
 from telethon import TelegramClient, events
 
 # --- НАСТРОЙКИ ---
-API_ID = 12345678  # Вставь свой api_id (число)
-API_HASH = 'твой_api_hash'  # Вставь свой api_hash (строка)
+API_ID = 39044379  # Вставь свой api_id (число)
+API_HASH = 'ff8453357f3c85038372fa4587366026'  # Вставь свой api_hash (строка)
 TARGET_USER = 'IIuoneR'  # Юзернейм без @
 STATE_FILE = 'pioner_state.json'  # Файл для сохранения прогресса
 
